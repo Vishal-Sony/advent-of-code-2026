@@ -38,7 +38,7 @@ func findProductOfTopK(idArray []string, k int, compare func(a, b int) int) (int
 	for i := range k {
 		val, err := strconv.Atoi(keys[i])
 		if err != nil {
-			panic(err)
+			return 0, err
 		}
 		ans *= val
 	}
@@ -56,8 +56,9 @@ func main() {
 	part2Answer, err2 := findProductOfTopK(idArray, 3, func(a, b int) int {
 		return a - b
 	})
-	if err1 != nil || err2 != nil {
-		panic("Something went wrong")
+
+	if err := errors.Join(err1, err2); err != nil {
+		panic(err)
 	}
 
 	fmt.Println("Answer for part 1:", part1Answer)
