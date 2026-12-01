@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"maps"
 	"os"
@@ -9,12 +10,15 @@ import (
 	"strings"
 )
 
-func main() {
-	data, err := os.ReadFile("input.txt")
+func readInputFile(path string) []string {
+	data, err := os.ReadFile(path)
 	if err != nil {
 		panic(err)
 	}
-	idArray := strings.Split(string(data), "\n")
+	return strings.Split(string(data), "\n")
+}
+
+func findProductOfTopK(idArray []string, k int, compare func(a, b int) int) (int, error) {
 	idMap := make(map[string]int)
 	for _, id := range idArray {
 		idMap[id]++
@@ -22,17 +26,16 @@ func main() {
 
 	keys := slices.Collect(maps.Keys(idMap))
 	slices.SortFunc(keys, func(a, b string) int {
-		return idMap[b] - idMap[a]
+		return compare(idMap[a], idMap[b])
 	})
 
-	if len(keys) < 3 {
-		fmt.Println("Not enough entries")
-		return
+	if len(keys) < k {
+		return 0, errors.New("Not enough entries")
 	}
 
 	ans := 1
 
-	for i := range 3 {
+	for i := range k {
 		val, err := strconv.Atoi(keys[i])
 		if err != nil {
 			panic(err)
@@ -40,5 +43,24 @@ func main() {
 		ans *= val
 	}
 
-	fmt.Println("Answer:", ans)
+	return ans, nil
+}
+
+func main() {
+	idArray := readInputFile("input.txt")
+
+	part1Answer, err1 := findProductOfTopK(idArray, 3, func(a, b int) int {
+		return b - a
+	})
+
+	part2Answer, err2 := findProductOfTopK(idArray, 3, func(a, b int) int {
+		return a - b
+	})
+	if err1 != nil || err2 != nil {
+		panic("Something went wrong")
+	}
+
+	fmt.Println("Answer for part 1:", part1Answer)
+	fmt.Println("Answer for part 2:", part2Answer)
+
 }
