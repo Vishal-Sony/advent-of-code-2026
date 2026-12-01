@@ -1,0 +1,18 @@
+# Advent of Code 2026
+
+My solutions to [Advent of Code 2026](https://adventofcode.com/2026), written in Go.
+
+## Running
+
+Requires Go 1.23+. Each day has its own folder. Puzzle inputs aren't committed, so save yours as `input.txt` in that day's folder, then run:
+
+```sh
+cd day-<number>-<name>
+go run main.go
+```
+
+## Solutions
+
+| Day | Puzzle | Solution |
+| --- | ------ | -------- |
+| 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [main.go](day-1-Dusty-Shed/main.go) |
