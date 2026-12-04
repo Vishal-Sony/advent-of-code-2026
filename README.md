@@ -16,3 +16,5 @@ go run main.go
 | Day | Puzzle | Solution |
 | --- | ------ | -------- |
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [main.go](day-1-Dusty-Shed/main.go) |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [main.go](day-2-Fulminating-Farmland/main.go) |
+| 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [main.go](day-3-Foggy-Forest/main.go) |
